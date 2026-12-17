@@ -215,6 +215,6 @@ android_vendor_samsung_millet3g-common/
 
 ## الاعتمادات
 
-extract-utils الخاص بـ Evolution X لتدفق التوليد؛ وSamsung للثنائيات المملوكة.
+extract-utils الخاص بـ أندرويد لتدفق التوليد؛ وSamsung للثنائيات المملوكة.
 
 </div>
