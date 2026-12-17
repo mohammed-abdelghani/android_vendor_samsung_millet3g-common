@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Security Policy — android_vendor_samsung_milletwifi-common
+# Security Policy — android_vendor_samsung_millet3g-common
 
 <a id="english"></a>
 ## English
