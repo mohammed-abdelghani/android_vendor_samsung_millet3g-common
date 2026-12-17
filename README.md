@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Generated common vendor partition tree for the `millet` device family on Evolution X.
+Generated common vendor partition tree for the `millet` device family for Android ROM ports.
 
 [العربية](#arabic)
 
@@ -13,7 +13,7 @@ Generated common vendor partition tree for the `millet` device family on Evoluti
 
 ## Overview
 
-This repository is the shared vendor-side output location for the millet3g device family (`millet3g-common`) in the Evolution X build. Its files mirror the output of `device/samsung/millet3g-common/setup-makefiles.sh` (via `tools/extract-utils`). The committed state includes the generated makefiles plus the common proprietary blobs (audio, camera, radio/QMI, DSP, sensors), sourced from the upstream `S3NEO/android_vendor_samsung_millet-common` repository (`lineage-17.1` branch); the Samsung binaries remain governed by their own terms and are not covered by this repository's license.
+This repository is the shared vendor-side output location for the millet3g device family (`millet3g-common`) in Android builds. Its files mirror the output of `device/samsung/millet3g-common/setup-makefiles.sh` (via `tools/extract-utils`). The committed state includes the generated makefiles plus the common proprietary blobs (audio, camera, radio/QMI, DSP, sensors), sourced from the upstream `S3NEO/android_vendor_samsung_millet-common` repository (`lineage-17.1` branch); the Samsung binaries remain governed by their own terms and are not covered by this repository's license.
 
 Contents:
 
@@ -27,7 +27,7 @@ Contents:
 ## Status and verification scope
 
 - Verified in this repository: generated makefiles present; `proprietary/` contains 136 blob files imported from upstream `lineage-17.1`.
-- Not verified: on-device behavior of these blobs under Evolution X (Android 10); upstream pinned them for lineage-17.1. Re-extraction from SM-T331 stock firmware is still recommended to confirm hashes.
+- Not verified: on-device behavior of these blobs under the target ROM; upstream pinned them for lineage-17.1. Re-extraction from SM-T331 stock firmware is still recommended to confirm hashes.
 
 ## Features
 
@@ -46,14 +46,14 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| millet3g / SM-T331 (Tab 4 8.0 3G); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/evolution_millet3g_defconfig` | Not documented | eMMC | No | No | Not tested |
+| millet3g / SM-T331 (Tab 4 8.0 3G); millet family shared | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/millet3g_defconfig` | Not documented | eMMC | No | No | Not tested |
 
 ## Getting started
 
 This tree is populated by the common device tree's scripts, not edited by hand:
 
 ```bash
-# From device/samsung/millet3g inside the Evolution X tree (chains into common):
+# From device/samsung/millet3g inside the Android source tree (chains into common):
 ./extract-files.sh            # fills vendor/samsung/millet3g-common with blobs
 ./setup-makefiles.sh          # regenerates makefiles only
 ```
@@ -104,7 +104,7 @@ Generated files carry Apache-2.0 headers; the license text is in [LICENSE](LICEN
 
 ## Credits
 
-Evolution X extract-utils for the generation flow; Samsung for the proprietary binaries.
+Android extract-utils for the generation flow; Samsung for the proprietary binaries.
 
 ---
 
@@ -114,13 +114,13 @@ Evolution X extract-utils for the generation flow; Samsung for the proprietary b
 
 ## العربية
 
-شجرة partition المورد المشتركة المولّدة لعائلة أجهزة `millet` على Evolution X.
+شجرة partition المورد المشتركة المولّدة لعائلة أجهزة `millet` لبورتات Android.
 
 [English](#english)
 
 ## نظرة عامة
 
-هذا المستودع هو موقع مخرجات جانب المورد المشترك لأجهزة millet3g (`millet3g-common`) في بناء Evolution X. تُطابِق ملفاته مخرجات `device/samsung/millet3g-common/setup-makefiles.sh` (‏عبر `tools/extract-utils`). وتحتوي الحالة المودَعة على ملفات makefiles المولّدة بالإضافة إلى الـ blobs المملوكة المشتركة (‏الصوت، الكاميرا، الراديو/QMI، الـ DSP، الحساسات)، المستوردة من مستودع `S3NEO/android_vendor_samsung_millet-common` ‏(فرع `lineage-17.1`)؛ وتظل ثنائيات Samsung خاضعة لشروطها الخاصة وغير مشمولة بترخيص هذا المستودع.
+هذا المستودع هو موقع مخرجات جانب المورد المشترك لأجهزة millet3g (`millet3g-common`) في بناءات Android. تُطابِق ملفاته مخرجات `device/samsung/millet3g-common/setup-makefiles.sh` (‏عبر `tools/extract-utils`). وتحتوي الحالة المودَعة على ملفات makefiles المولّدة بالإضافة إلى الـ blobs المملوكة المشتركة (‏الصوت، الكاميرا، الراديو/QMI، الـ DSP، الحساسات)، المستوردة من مستودع `S3NEO/android_vendor_samsung_millet-common` ‏(فرع `lineage-17.1`)؛ وتظل ثنائيات Samsung خاضعة لشروطها الخاصة وغير مشمولة بترخيص هذا المستودع.
 
 المحتويات:
 
@@ -134,7 +134,7 @@ Evolution X extract-utils for the generation flow; Samsung for the proprietary b
 ## حالة المشروع ونطاق التحقق
 
 - تم التحقق في هذا المستودع: وجود ملفات makefiles المولّدة؛ ويحتوي `proprietary/` على 136 ملف blob مستوردة من upstream `lineage-17.1`.
-- لم يتم التحقق من: سلوك هذه الـ blobs على الجهاز تحت Evolution X (‏أندرويد 10)؛ فقد ثبّتها upstream لـ lineage-17.1. يُنصح بإعادة الاستخراج من firmware ستوك لـ SM-T331 لتأكيد البصمات. لم يُوصَل عتاد.
+- لم يتم التحقق من: سلوك هذه الـ blobs على الجهاز تحت الروم المستهدف (‏أندرويد 10)؛ فقد ثبّتها upstream لـ lineage-17.1. يُنصح بإعادة الاستخراج من firmware ستوك لـ SM-T331 لتأكيد البصمات. لم يُوصَل عتاد.
 
 ## المزايا
 
@@ -157,14 +157,14 @@ Evolution X extract-utils for the generation flow; Samsung for the proprietary b
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| millet3g / SM-T331 (‏Tab 4 8.0 3G)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/evolution_millet3g_defconfig` | غير موثّق | eMMC | لا | لا | لم يُختبر |
+| millet3g / SM-T331 (‏Tab 4 8.0 3G)؛ ‏مشترك لعائلة millet | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-millet3geur-r02.dts` | `arch/arm/configs/millet3g_defconfig` | غير موثّق | eMMC | لا | لا | لم يُختبر |
 
 ## البدء السريع
 
 تُملأ هذه الشجرة عبر سكربتات شجرة الجهاز المشتركة وليس بالتحرير اليدوي:
 
 ```bash
-# من داخل device/samsung/millet3g في شجرة Evolution X (يتصل بالمشترك):
+# من داخل device/samsung/millet3g في شجرة Android (يتصل بالمشترك):
 ./extract-files.sh            # يملأ vendor/samsung/millet3g-common بـ blobs
 ./setup-makefiles.sh          # يعيد توليد ملفات makefiles فقط
 ```
