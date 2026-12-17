@@ -17,6 +17,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),millet3g)
+ifneq ($(filter milletwifi millet3g milletlte milletltetmo,$(TARGET_DEVICE)),)
 
 endif
